@@ -9,15 +9,15 @@ export const siteConfig = {
   //https://www.canva.com/design/DAHGXenDxnQ/n5Iay96t8f0MXMhXI_GG0g/edit?ui=eyJBIjp7fX0&referrer=https%3A%2F%2Fwww.canva.com%2Fs%2Ftemplates%3Fquery%3Dsketch%2Bstyle%2Bwedding%2Binvitation
   },
   googleAPI:{
-    messageForm: "https://docs.google.com/forms/d/e/1FAIpQLScbZ0daNBxWg4YfHmO-lWH9EKCcC0nFHWC3XlyioI0Wr1J9kQ/formResponse", //done
-    message: "https://script.google.com/macros/s/AKfycbxRXTwfS9HhlCznsJRBRSg0f7OY2uYE8Yy5luBMcZyVLi6AmQOEV0fTiahfoOumYTSH/exec",  //done
-    guestList: "https://script.google.com/macros/s/AKfycbwcg4aqIAwPHyA7b_TUQAM9s8GPithqHjfMoTsTTKncaDVTtWXbuQDNzJ1FY7NVfNxy/exec", //done
-    guestRequest: "https://script.google.com/macros/s/AKfycbygOaW6RkNa5pQ6OAyg-H8n4rpdmWS8p6mgYn9hUivWIYwWCddBTC6BvjY5HfeIJAY/exec", //done
-    entourage: "https://script.google.com/macros/s/AKfycbzGBhvdeD2N8PZf4szgDnEeyleD-hWblW2g38LeUiyt1KHELMhNYpvXtZHTi0AJflNB/exec", //done
-    sponsors: "https://script.google.com/macros/s/AKfycby82Zk-CsoAuYtEmL1ZYk--YXOzFHVQtiKvXApFYVBMfHXkW2Rg50ha5BQIjDbCL11z/exec", //done
-    weddingDetails: "https://script.google.com/macros/s/AKfycbynmqdfoy7HR3Kn5Jnqc5DPTt6P5Yu29ujMdOHpuv3Ituy_yb2vM-2S8A1bo-TVN0Pq/exec",  //done
+    messageForm: "https://docs.google.com/forms/d/e/1FAIpQLSeHA7S6bIFwlOGaeF4ZGuVwkw4_UBcwPIGPhKFCBMaBCWH2PQ/formResponse", //done
+    message: "https://script.google.com/macros/s/AKfycbxh2xR1JFu6jjHxJFTD2YFvu1IuL9-wsrndp-itTTVM_oZP2ZGXtVbEelCByYwWismO/exec",  //done
+    guestList: "https://script.google.com/macros/s/AKfycbzcMpIAyF4ryso70_MPogGDgkttb0OT4hQ4j6eJ6w98Q7Hyo8O5jOR6h0cC1jS0gdh2/exec", //done
+    guestRequest: "https://script.google.com/macros/s/AKfycbzxfjU3ciBy3gHK5fWe7d0HkQYfj_KE7diASWbEgwtD8DIJVwCeHnUg5IH1ngzCzy49/exec", //done
+    entourage: "https://script.google.com/macros/s/AKfycbzq4GbWz5MmNKrRRDpPqOcVoMpqyw2QG_UyxS5OxovJ6evbHy8GSRLoHtes2WHau93B/exec", //done
+    sponsors: "https://script.google.com/macros/s/AKfycbyR9-H7a0P01N67jmIBywnXg2v9IgvJrUg9zblYiW4vjkowyt-YhVOJi6FNun_gQjy2/exec", //done
+    weddingDetails: "https://script.google.com/macros/s/AKfycbyI18VvAQFTJy9V3PrTZ4jNhSLJhf1Fsu5hISPeOQKwBS9F9n7Zx4HzUp7JFhhHZLXH/exec",  
 ////google share 
-    googleShare: "https://docs.google.com/spreadsheets/d/1cB168xXmAd01a-ZvkbguVw53UHXJzC4N6hl4_jFRSL8/edit?usp=sharing",//done
+    googleShare: "https://docs.google.com/spreadsheets/d/1OUxn6AhxJAW1S0OWFhJkBO9TIzNtmTf-kTNA8DAC-po/edit?usp=sharing",
   },
   wedding: {
     date: "August 8, 2026",
