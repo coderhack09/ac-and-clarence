@@ -13,7 +13,8 @@ const canonicalUrl = siteUrl.replace(/\/$/, "")
 const desktopHero = "/Details/newLinkPreview.png"
 const mobileHero = "/Details/newLinkPreview.png"
 
-const OG_IMAGE = `${canonicalUrl}${desktopHero}`
+/** Absolute URL for social crawlers (must match public file; use metadataBase resolution). */
+const OG_IMAGE = new URL(desktopHero, `${canonicalUrl}/`).toString()
 
 const coupleNames = `${siteConfig.couple.groomNickname} & ${siteConfig.couple.brideNickname}`
 const eventTitle = `${coupleNames} - Wedding Invitation`
@@ -118,7 +119,7 @@ export const metadata: Metadata = {
         secureUrl: OG_IMAGE,
         width: 1200,
         height: 630,
-        type: "image/jpeg",
+        type: "image/png",
         alt: `${coupleNames} Wedding Invitation - ${siteConfig.wedding.date}`,
       },
     ],
