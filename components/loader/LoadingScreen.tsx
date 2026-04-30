@@ -1,8 +1,8 @@
 "use client"
 
 import React, { useEffect, useState, useRef } from "react"
-import { CloudinaryImage } from "@/components/ui/cloudinary-image"
 import { siteConfig } from "@/content/site"
+import Image from "next/image"
 
 interface LoadingScreenProps {
   onComplete: () => void
@@ -49,10 +49,10 @@ interface Particle {
  * with very subtle gold, rose, brown, and sage drifts.
  */
 const PARTICLE_COLORS = [
-  "152, 98, 5",     // deep gold
-  "162, 92, 106",   // muted rose
-  "118, 78, 52",    // warm umber
-  "82, 104, 88",    // soft sage
+  "175, 145, 108",  // soft gold (lighter on white)
+  "188, 155, 165",  // dusty rose
+  "165, 155, 148",  // warm neutral
+  "148, 162, 155",  // muted sage
 ]
 
 function createParticles(width: number, height: number): Particle[] {
@@ -63,7 +63,7 @@ function createParticles(width: number, height: number): Particle[] {
     vx: (Math.random() - 0.5) * 0.22,
     vy: -(Math.random() * 0.15 + 0.05),
     radius: Math.random() * 2.2 + 0.6,
-    opacity: Math.random() * 0.22 + 0.08,
+    opacity: Math.random() * 0.14 + 0.05,
     twinklePhase: Math.random() * Math.PI * 2,
     twinkleSpeed: Math.random() * 0.010 + 0.003,
     colorIdx: Math.floor(Math.random() * PARTICLE_COLORS.length),
@@ -78,11 +78,11 @@ function paintPaperTexture(canvas: HTMLCanvasElement) {
   const W = canvas.width
   const H = canvas.height
 
-  // 1. Near-white base — very light, barely warm
-  ctx.fillStyle = "#FDFBF8"
+  // 1. Bright white base — subtle warmth only via later passes
+  ctx.fillStyle = "#FFFFFF"
   ctx.fillRect(0, 0, W, H)
 
-  // 2. Large soft tone patches for natural paper variation
+  // 2. Large soft tone patches — very light for a clean paper feel
   const patches = 14
   for (let i = 0; i < patches; i++) {
     const cx   = Math.random() * W
@@ -91,10 +91,10 @@ function paintPaperTexture(canvas: HTMLCanvasElement) {
     const g    = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
     const warm = Math.random() > 0.40
     g.addColorStop(0, warm
-      ? `rgba(210, 168, 110, ${Math.random() * 0.032 + 0.006})`
-      : `rgba(170, 150, 118, ${Math.random() * 0.022 + 0.004})`
+      ? `rgba(230, 218, 198, ${Math.random() * 0.018 + 0.004})`
+      : `rgba(210, 206, 200, ${Math.random() * 0.012 + 0.003})`
     )
-    g.addColorStop(1, "rgba(250, 246, 239, 0)")
+    g.addColorStop(1, "rgba(255, 255, 255, 0)")
     ctx.fillStyle = g
     ctx.fillRect(0, 0, W, H)
   }
@@ -103,8 +103,8 @@ function paintPaperTexture(canvas: HTMLCanvasElement) {
   const imageData = ctx.getImageData(0, 0, W, H)
   const px        = imageData.data
   for (let i = 0; i < px.length; i += 4) {
-    const grain  = (Math.random() - 0.5) * 22
-    const speck  = Math.random() < 0.012 ? (Math.random() - 0.5) * 14 : 0
+    const grain  = (Math.random() - 0.5) * 14
+    const speck  = Math.random() < 0.008 ? (Math.random() - 0.5) * 10 : 0
     const total  = grain + speck
     px[i]     = Math.max(0, Math.min(255, px[i]     + total))
     px[i + 1] = Math.max(0, Math.min(255, px[i + 1] + total * 0.93))
@@ -300,32 +300,32 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         aria-hidden
       />
 
-      {/* ── Layer 2: Near-white center lift ── */}
+      {/* ── Layer 2: Bright center lift — reads clearly white ── */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background: [
-            "radial-gradient(ellipse 70% 60% at 50% 44%, rgba(255, 255, 255, 0.65) 0%, transparent 70%)",
-            "linear-gradient(90deg, rgba(180, 155, 115, 0.04) 0%, transparent 20%, transparent 80%, rgba(180, 155, 115, 0.03) 100%)",
+            "radial-gradient(ellipse 85% 72% at 50% 42%, rgba(255, 255, 255, 0.92) 0%, rgba(252, 252, 251, 0.55) 45%, transparent 72%)",
+            "linear-gradient(90deg, rgba(245, 243, 240, 0.35) 0%, transparent 22%, transparent 78%, rgba(245, 243, 240, 0.35) 100%)",
           ].join(", "),
         }}
       />
 
-      {/* ── Layer 3: Particle field — warm drifting tints (multiply) ── */}
+      {/* ── Layer 3: Particle field — soft drifting accents (multiply) ── */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none opacity-75"
         style={{ mixBlendMode: "multiply" }}
         aria-hidden
       />
 
-      {/* ── Layer 4: Soft vignette — very gentle warm darkening at edges ── */}
+      {/* ── Layer 4: Whisper vignette — barely gray at edges, stays bright ── */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background: [
-            "radial-gradient(ellipse 90% 85% at 50% 50%, transparent 42%, rgba(140, 110, 72, 0.13) 100%)",
-            "linear-gradient(180deg, rgba(172, 138, 92, 0.06) 0%, transparent 16%, transparent 84%, rgba(150, 118, 76, 0.09) 100%)",
+            "radial-gradient(ellipse 92% 88% at 50% 50%, transparent 48%, rgba(120, 118, 116, 0.045) 100%)",
+            "linear-gradient(180deg, rgba(230, 228, 226, 0.06) 0%, transparent 18%, transparent 82%, rgba(230, 228, 226, 0.07) 100%)",
           ].join(", "),
         }}
       />
@@ -342,7 +342,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
             style={{
               fontFamily: '"Cinzel", serif',
               fontSize: "clamp(5rem, 14vw, 12rem)",
-              color: "rgba(28, 28, 30, 0.04)",
+              color: "rgba(28, 28, 30, 0.028)",
               letterSpacing: "-0.04em",
               opacity: phase >= 2 ? 1 : 0,
               transition: `opacity 1.6s ease-out ${i * 150}ms`,
@@ -366,7 +366,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
               : "opacity-0 -translate-y-3 scale-95 transition-all duration-700 ease-out"
           }
         >
-          <CloudinaryImage
+          <Image
             src={siteConfig.couple.monogram}
             alt="Monogram"
             width={240}
@@ -422,68 +422,62 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       </div>
 
       {/* ══════════════════════════════════════════════
-          CENTER ZONE — Couple Names
+          CENTER ZONE — Couple Names (centered)
           NOTE: LeJourScript only contains a–z and A–Z.
           Neither "+" nor "&" exist in this font and fall
           back to the system font. "and" renders correctly.
       ══════════════════════════════════════════════ */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6">
         <h1
-          className={`text-center ${vis(2)}`}
+          className={`w-full max-w-[min(92vw,36rem)] mx-auto text-center ${vis(2)}`}
           style={{
             transitionDelay: "50ms",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
           }}
         >
-          {/* Groom — nudged left */}
           <span
+            className="block"
             style={{
-              fontFamily: '"LeJourScript", cursive',
+              fontFamily: "Cinzel, serif",
               fontSize: "clamp(3.2rem, 10.5vw, 6rem)",
               color: "#1C1C1E",
-              lineHeight: 1.10,
-              letterSpacing: "0.02em",
-              display: "block",
-              alignSelf: "flex-start",
-              marginLeft: "clamp(0.5rem, 4vw, 3rem)",
+              lineHeight: 1.12,
+              letterSpacing: "0.04em",
+              textAlign: "center",
+              textShadow: "0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 28px rgba(28, 28, 30, 0.06)",
             }}
           >
-            {siteConfig.couple.groomNickname.trim()}
+            {siteConfig.couple.brideNickname.trim()}
           </span>
 
-          {/* "and" — red accent, centered */}
           <span
+            className="block"
             style={{
-              fontFamily: '"LeJourScript", cursive',
-              fontSize: "clamp(1.1rem, 3vw, 1.8rem)",
+              fontFamily: "Cinzel, serif",
+              fontSize: "clamp(1.1rem, 3vw, 1.85rem)",
               color: "#B83232",
-              lineHeight: 1,
-              letterSpacing: "0.02em",
-              display: "block",
-              alignSelf: "center",
-              marginTop: "clamp(0.5rem, 2vw, 1rem)",
-              marginBottom: "clamp(0.5rem, 2vw, 1rem)",
+              lineHeight: 1.15,
+              letterSpacing: "0.18em",
+              textAlign: "center",
+              marginTop: "clamp(0.45rem, 2vw, 0.95rem)",
+              marginBottom: "clamp(0.45rem, 2vw, 0.95rem)",
             }}
           >
             and
           </span>
 
-          {/* Bride — nudged right */}
           <span
+            className="block"
             style={{
-              fontFamily: '"LeJourScript", cursive',
+              fontFamily: "Cinzel, serif",
               fontSize: "clamp(3.2rem, 10.5vw, 6rem)",
               color: "#1C1C1E",
-              lineHeight: 1.10,
-              letterSpacing: "0.02em",
-              display: "block",
-              alignSelf: "flex-end",
-              marginRight: "clamp(0.5rem, 4vw, 3rem)",
+              lineHeight: 1.12,
+              letterSpacing: "0.04em",
+              textAlign: "center",
+              textShadow: "0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 28px rgba(28, 28, 30, 0.06)",
             }}
           >
-            {siteConfig.couple.brideNickname.trim()}
+            {siteConfig.couple.groomNickname.trim()}
           </span>
         </h1>
       </div>

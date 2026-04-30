@@ -90,9 +90,9 @@ export default function Home() {
               {/* <CoupleVideo />  */}
               <LoveStory />
               <Countdown /> 
-              {/* <Gallery /> */}
+              <Gallery />
               <GuestList />
-{/* <BookOfGuests /> */}
+<BookOfGuests />
               <Messages />
               <Details />
               {/* <GuestInformation /> */}

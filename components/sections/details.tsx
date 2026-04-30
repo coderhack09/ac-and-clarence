@@ -4,7 +4,6 @@ import { Section } from "@/components/section"
 import { useState, useEffect } from "react"
 import { QRCodeSVG } from "qrcode.react"
 import { siteConfig } from "@/content/site"
-import { CloudinaryImage } from "@/components/ui/cloudinary-image"
 import Image from "next/image"
 import { Cinzel, Cormorant_Garamond } from "next/font/google"
 import {
@@ -208,7 +207,7 @@ export function Details() {
           <div className="relative bg-motif-cream rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.18)] hover:shadow-[0_20px_48px_rgba(0,0,0,0.24)] transition-all duration-300">
             {/* Venue Image */}
             <div className="relative w-full h-64 sm:h-72 md:h-80 lg:h-96 xl:h-[30rem] overflow-hidden">
-              <CloudinaryImage
+              <Image
                 src={siteConfig.ceremony.image}
                 alt={siteConfig.ceremony.location}
                 fill
@@ -347,7 +346,7 @@ export function Details() {
                     index === currentReceptionImageIndex ? "opacity-100" : "opacity-0"
                   }`}
                 >
-                  <CloudinaryImage
+                  <Image
                     src={src}
                     alt={siteConfig.reception.venue}
                     fill
@@ -501,8 +500,8 @@ export function Details() {
               <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-motif-silver/30">
 
                 {/* Gentlemen column */}
-                <div className="flex flex-col">
-                  {/* Image at the top, full bleed */}
+                {/* <div className="flex flex-col">
+              
                   <Image
                     src="/Details/gentlemen_sponsors.jpg"
                     alt="Gentlemen Principal Sponsors — White Barong Tagalog reference"
@@ -511,7 +510,7 @@ export function Details() {
                     sizes="(max-width: 640px) 100vw, 50vw"
                     className="w-full h-auto"
                   />
-                  {/* Text below image */}
+     
                   <div className="px-5 sm:px-6 md:px-8 py-5 sm:py-6 text-center flex-1 flex flex-col justify-center">
                     <p className={`${cinzel.className} text-xs sm:text-sm tracking-[0.2em] uppercase font-semibold text-motif-medium mb-2`}>
                       Gentlemen
@@ -521,13 +520,13 @@ export function Details() {
                       <span className="font-semibold italic">White Barong Tagalog.</span>
                     </p>
                   </div>
-                </div>
+                </div> */}
 
                 {/* Ladies column */}
                 <div className="flex flex-col">
                   {/* Image at the top, full bleed */}
                   <Image
-                    src="/Details/ladies_sponsors.jpg"
+                    src="/Details/sponsors.png"
                     alt="Ladies Principal Sponsors — Filipiniana-inspired attire reference"
                     width={0}
                     height={0}
@@ -535,7 +534,7 @@ export function Details() {
                     className="w-full h-auto"
                   />
                   {/* Text below image */}
-                  <div className="px-5 sm:px-6 md:px-8 py-5 sm:py-6 text-center flex-1 flex flex-col justify-center">
+                  {/* <div className="px-5 sm:px-6 md:px-8 py-5 sm:py-6 text-center flex-1 flex flex-col justify-center">
                     <p className={`${cinzel.className} text-xs sm:text-sm tracking-[0.2em] uppercase font-semibold text-motif-medium mb-2`}>
                       Ladies
                     </p>
@@ -544,7 +543,7 @@ export function Details() {
                       <span className="font-semibold italic">Filipiniana-inspired attire,</span>
                       {" "}strictly in white.
                     </p>
-                  </div>
+                  </div> */}
                 </div>
 
               </div>
@@ -553,11 +552,9 @@ export function Details() {
               <div className="border-t border-motif-silver/30 mx-5 sm:mx-7 md:mx-9 mt-1 mb-5 sm:mb-7 md:mb-9" />
               <div className="px-5 sm:px-7 md:px-9 pb-6 sm:pb-8 md:pb-10 text-center">
                 <p className={`${cormorant.className} text-base sm:text-lg md:text-xl font-semibold text-motif-deep leading-snug mb-1`}>
-                  Come in your best <span className="uppercase tracking-wide">Formal Attire.</span>
+                To our cherished sponsors, we invite you to dress in refined formal attire that reflects your special role in this celebration. Your presence stands as a symbol of guidance and support, and your attire should embody elegance, grace, and distinction.
                 </p>
-                <p className={`${cormorant.className} text-sm sm:text-base md:text-lg text-motif-deep/70 leading-relaxed italic`}>
-                  Let's create a timeless and elegant atmosphere together.
-                </p>
+
               </div>
 
             </div>
@@ -581,7 +578,7 @@ export function Details() {
                 </div>
               {/* Guest attire image — full bleed at the very top */}
               <Image
-                src="/Details/guest_attire.jpg"
+                src="/Details/Guest.png"
                 alt="Guest Attire Reference — Elegant white formal wear"
                 width={0}
                 height={0}
@@ -595,7 +592,7 @@ export function Details() {
 
 
                 {/* Gentlemen */}
-                <div className="mb-6 sm:mb-8">
+                {/* <div className="mb-6 sm:mb-8">
                   <p className={`${cinzel.className} text-xs sm:text-sm tracking-[0.2em] uppercase font-semibold text-motif-medium text-center mb-3`}>
                     Gentlemen
                   </p>
@@ -605,21 +602,18 @@ export function Details() {
                     <br />
                     <span className="italic">white polo / white long-sleeved shirt.</span>
                   </p>
-                </div>
+                </div> */}
 
                 {/* Horizontal rule */}
                 <div className="border-t border-motif-silver/40 mb-6 sm:mb-8" />
 
                 {/* Ladies */}
                 <div>
-                  <p className={`${cinzel.className} text-xs sm:text-sm tracking-[0.2em] uppercase font-semibold text-motif-medium text-center mb-3`}>
+                  {/* <p className={`${cinzel.className} text-xs sm:text-sm tracking-[0.2em] uppercase font-semibold text-motif-medium text-center mb-3`}>
                     Ladies
-                  </p>
+                  </p> */}
                   <p className={`${cormorant.className} text-base sm:text-lg md:text-xl text-motif-deep/85 leading-relaxed text-center`}>
-                    We invite you to wear an{" "}
-                    <span className="font-semibold italic">elegant white long dress.</span>
-                    <br />
-                    Kindly avoid cocktail dresses.
+                  We kindly invite all guests to dress in formal, elegant attire that reflects a timeless and sophisticated style. The overall theme embraces classic black and refined neutrals, creating a cohesive and polished atmosphere for the celebration.
                   </p>
                 </div>
 
@@ -800,7 +794,7 @@ export function Details() {
               {/* Shimmer effect */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 animate-shimmer opacity-0 group-hover:opacity-100 transition-opacity duration-1000 z-0" />
 
-              <CloudinaryImage
+              <Image
                 src={showImageModal === "ceremony" ? siteConfig.ceremony.image : siteConfig.reception.image[0]}
                 alt={showImageModal === "ceremony" ? ceremonyVenueName : receptionVenueName}
                 fill

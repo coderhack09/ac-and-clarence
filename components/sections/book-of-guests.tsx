@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { Heart, RefreshCw, TrendingUp, Mail, Users, MapPin, Calendar, Crown } from "lucide-react"
 import { Cormorant_Garamond, Cinzel } from "next/font/google"
-import { CloudinaryImage } from "@/components/ui/cloudinary-image"
+import Image from "next/image"
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -406,7 +406,7 @@ export function BookOfGuests() {
                         </div>
                       </div>
 
-                      {guest.message && guest.message.trim() !== "" && (
+                      {/* {guest.message && guest.message.trim() !== "" && (
                         <div
                           className="relative mb-1.5 sm:mb-2.5 md:mb-3 p-2 sm:p-3 md:p-5 rounded-lg md:rounded-xl border overflow-hidden"
                           style={{ backgroundColor: 'color-mix(in srgb, var(--color-motif-cream) 90%, white)', borderColor: 'color-mix(in srgb, var(--color-motif-deep) 15%, transparent)' }}
@@ -430,7 +430,7 @@ export function BookOfGuests() {
                           </div>
                           <div className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 sm:w-1 h-8 sm:h-12 md:h-16 rounded-r-full opacity-40" style={{ background: 'linear-gradient(to bottom, transparent, var(--color-motif-deep), transparent)' }} />
                         </div>
-                      )}
+                      )} */}
 
                       {guest.companions && guest.companions.length > 0 && (
                         <div className="pt-1.5 sm:pt-2 md:pt-2.5 border-t" style={{ borderColor: 'color-mix(in srgb, var(--color-motif-deep) 15%, transparent)' }}>

@@ -39,17 +39,11 @@ export function LoveStory() {
         layout="image-left"
         isFirst={true}
         title="A Love Meant to Last"
-        imageSrc="/couple/c (2).png"
+        imageSrc="/mobile_background/couple (24).webp"
         text={
           <>
             <p className="mb-4">
-            We first met as high school classmates. By our third
-year, Ken already knew what his heart wanted.
-Unfortunately, Ivy’s heart was busy admiring
-<br />
-someone else at the time. So instead of confessing,
-<br />
-Ken chose the brave and noble path of… staying quiet.
+            Clarence and AC’s story began in the simplest way—two paths crossing at the right time. What started as a casual connection slowly grew into something meaningful, something neither of them expected but both came to cherish.
             </p>
            
           </>
@@ -60,20 +54,12 @@ Ken chose the brave and noble path of… staying quiet.
       <StorySection
         theme="dark"
         layout="image-right"
-        imageSrc="/couple/c (3).png"
+        imageSrc="/mobile_background/couple (49).webp"
         // title="Became a Couple (2019)"
         text={
           <>
             <p>
-            He chose friendship. And honestly, that might have
-<br />
-been the best decision he ever made. We graduated
-<br />
-in 2012 as close friends, not realizing that time
-<br />
-was slowly doing its thing and quietly weaving
-
-our hearts together behind the scenes.
+            In the beginning, it was the small conversations that mattered. Late-night chats, shared laughter, and moments of getting to know each other built a quiet foundation of trust and comfort.
             </p>
           </>
         }
@@ -84,31 +70,12 @@ our hearts together behind the scenes.
         theme="light"
         layout="image-left"
         isLast={true}
-        imageSrc="/couple/c (4).png"
+        imageSrc="/mobile_background/couple (28).webp"
         // title="The Proposal (2025)"
         text={
           <>
             <p>
-            Fast forward to 2014, during our second year
-<br />
-of college, when Ken finally gathered the courage
-<br />
-to say what he had been holding in for years.
-<br />
-The feelings were real, but life had other plans.
-<br />
-Ivy was focused on studies and responsibilities
-<br />
-and sometimes love needs people to grow on their
-<br />
-own first. So we went our separate ways…
-<br />
-pretending we were totally fine with it.
-<br />  
-<br />
-Ken tried to move on, but his heart clearly
-<br />
-didn’t get the memo.
+            Clarence admired AC’s warmth, the way kindness seemed to come naturally. AC, in turn, found strength and sincerity in Clarence—a steady presence that felt safe and reassuring.
             </p>
            
           </>
@@ -118,23 +85,12 @@ didn’t get the memo.
             <StorySection
         theme="dark"
         layout="image-right"
-        imageSrc="/couple/c (6).png"
+        imageSrc="/mobile_background/couple (1).webp"
         // title="Became a Couple (2019)"
         text={
           <>
             <p>
-            Two years later, in 2016, he reached out again.
-<br />
-Distance still stood between us, but this time
-<br />
-something had changed. Ivy’s heart had slowly
-<br />
-started to open, and Ken’s steady presence,
-<br />
-patience, and genuine care started turning our
-friendship into something deeper. Somewhere
-<br />
-along the way, feelings became mutual.
+            As days turned into months, their bond deepened. It wasn’t just about being together; it was about understanding each other even in silence, about feeling at home in each other’s presence.
             </p>
           </>
         }
@@ -145,18 +101,12 @@ along the way, feelings became mutual.
         theme="light"
         layout="image-left"
         isLast={true}
-        imageSrc="/couple/c (7).png"
+        imageSrc="/mobile_background/couple (46).webp"
         // title="The Proposal (2025)"
         text={
           <>
             <p>
-            Love had officially entered the chat. But once
-<br />
-again, timing had other plans. With school to
-<br />
-finish and family guidance to respect, we had
-<br />
-to part ways again.
+            They learned to celebrate the little things—simple dates, shared meals, and everyday victories. Love, for them, wasn’t grand gestures alone, but consistency and care.
             </p>
            
           </>
@@ -166,18 +116,12 @@ to part ways again.
             <StorySection
         theme="dark"
         layout="image-right"
-        imageSrc="/couple/c (9).png"
+        imageSrc="/mobile_background/couple (47).webp"
         // title="Became a Couple (2019)"
         text={
           <>
             <p>
-            Life took us down different paths. We each faced
-personal journeys that required growth, healing,
-<br />
-and learning more about ourselves. We even tried
-opening our hearts to other possibilities, thinking
-<br />
-that maybe moving forward meant letting go.
+            Like any journey, theirs had challenges. Yet instead of pulling them apart, those moments taught them patience, communication, and the importance of choosing each other every day.
             </p>
           </>
         }
@@ -188,30 +132,12 @@ that maybe moving forward meant letting go.
         theme="light"
         layout="image-left"
         isLast={true}
-        imageSrc="/couple/c (11).png"
+        imageSrc="/mobile_background/couple (32).webp"
         // title="The Proposal (2025)"
         text={
           <>
             <p>
-            But somehow, no matter where life took us,
-<br />
-nothing ever quite felt the same. It turns out
-<br />
-our hearts were a little stubborn. They always
-<br />
-seemed to find their way back to each other.
-<br />
-Because true love, as we eventually learned,
-<br />    
-is never really in a hurry. It waits.
-<br /> <br /> 
-Three years passed.
-<br />
-No communication.
-<br />
-No promises.
-<br />
-Just life doing its thing.
+            Clarence and AC discovered that love is not perfect—it grows, it adjusts, and it strengthens over time. It is found in forgiveness, in effort, and in staying when things get difficult.
             </p>
            
           </>
@@ -221,20 +147,12 @@ Just life doing its thing.
             <StorySection
         theme="dark"
         layout="image-right"
-        imageSrc="/couple/c (13).png"
+        imageSrc="/mobile_background/couple (18).webp"
         // title="Became a Couple (2019)"
         text={
           <>
             <p>
-            Then in October 2019, just as Ivy was about
-<br />
-to graduate, something unexpected happened.
-<br />
-Through a simple gathering with friends in
-<br />
-San Juan, La Union, life decided to bring us back
-<br />
-into the same place at the same time.
+            Their story is built on mutual respect and shared dreams. They support one another, lifting each other higher and believing in what they can become together.
             </p>
           </>
         }
@@ -245,24 +163,12 @@ into the same place at the same time.
         theme="light"
         layout="image-left"
         isLast={true}
-        imageSrc="/couple/c (17).png"
+        imageSrc="/mobile_background/couple (29).webp"
         // title="The Proposal (2025)"
         text={
           <>
             <p>
-            One meeting. That’s all it took.
-            <br />
-            <br />
-            The connection was still there, if anything,
-<br />
-stronger than before. What once felt
-<br />
-unfinished suddenly felt right.
-<br />
-<br />
-So this time, we stopped overthinking and
-<br />
-simply chose each other.
+            Through every season, their love continues to evolve. What once started as a spark has become a steady flame—calm, strong, and enduring.
             </p>
            
           </>
@@ -272,28 +178,12 @@ simply chose each other.
             <StorySection
         theme="dark"
         layout="image-right"
-        imageSrc="/couple/c (20).png"
+        imageSrc="/mobile_background/couple (41).webp"
         // title="Became a Couple (2019)"
         text={
           <>
             <p>
-            Six and a half years later, we’ve grown together
-<br />
-through dreams and doubts, triumphs and trials.
-Somewhere along the way, we became each other’s
-<br />
-safe place, biggest supporter, and constant prayer.
-<br />
-<br />
-Love taught us patience.
-<br />
-Faith taught us trust.
-<br />
-And life showed us that what is meant for you
-<br />
-will always find its way back, sometimes just
-<br />
-a little later than expected.
+            Clarence and AC remind us that love doesn’t have to be complicated. Sometimes, it’s simply about finding the right person who makes everything feel easier, lighter, and more meaningful.
             </p>
           </>
         }
@@ -304,34 +194,12 @@ a little later than expected.
         theme="light"
         layout="image-left"
         isLast={true}
-        imageSrc="/couple/c (21).png"
+        imageSrc="/mobile_background/couple (33).webp"
         // title="The Proposal (2025)"
         text={
           <>
             <p>
-            Today, we stand hand in hand,
-<br />
-no longer waiting, just grateful.
-<br />
-Grateful for every twist, every pause,
-<br />
-and every moment that led us back to
-<br />
-each other.Now we’re ready to build a
-<br />
-home filled with love, laughter, and faith.
-<br />
-Ready to start a family.
-<br />
-
-And ready to spend the rest of our lives
-<br />
-choosing each other, every single day.
-<br />
-<br />
-Because in the end, that’s what love is all about.
-<br />
-Choosing each other, every single day.
+            And as their journey continues, one thing remains certain—their story is not just about how they met, but about how they keep choosing each other, again and again, every single day.
             </p>
            
           </>

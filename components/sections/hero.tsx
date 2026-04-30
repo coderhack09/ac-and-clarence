@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { CloudinaryImage } from "@/components/ui/cloudinary-image"
+import Image from "next/image"
 import { siteConfig } from "@/content/site"
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -38,17 +38,17 @@ export function Hero() {
           }`}
           style={{
             background: [
-              "radial-gradient(ellipse 80% 60% at 50% 30%, rgba(255, 255, 255, 0.70) 0%, transparent 70%)",
-              "rgba(253, 251, 248, 0.92)",
+              "radial-gradient(ellipse 88% 68% at 50% 28%, rgba(255, 255, 255, 0.95) 0%, rgba(252, 252, 251, 0.72) 52%, rgba(248, 248, 247, 0.88) 100%)",
+              "linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(252, 251, 250, 0.96) 100%)",
             ].join(", "),
-            border: "1px solid rgba(140, 110, 72, 0.14)",
+            border: "1px solid rgba(120, 118, 116, 0.11)",
             borderRadius: "20px",
             padding: "clamp(2.5rem, 6vw, 4rem) clamp(1.75rem, 6vw, 3.5rem)",
             boxShadow: [
-              "0 4px 32px rgba(140, 110, 72, 0.10)",
-              "0 1px 0 rgba(255, 255, 255, 0.80) inset",
+              "0 4px 36px rgba(28, 28, 30, 0.06)",
+              "0 1px 0 rgba(255, 255, 255, 0.98) inset",
             ].join(", "),
-            backdropFilter: "blur(2px)",
+            backdropFilter: "blur(8px)",
           }}
         >
 
@@ -60,7 +60,7 @@ export function Hero() {
                 : "opacity-0 scale-95 transition-all duration-700 ease-out"
             }`}
           >
-            <CloudinaryImage
+            <Image
               src={siteConfig.couple.monogram}
               alt={`${siteConfig.couple.brideNickname} & ${siteConfig.couple.groomNickname} monogram`}
               width={160}
@@ -124,63 +124,55 @@ export function Hero() {
             to celebrate the marriage of
           </p>
 
-          {/* ── Couple names — LeJourScript, matches LoadingScreen ── */}
+          {/* ── Couple names — LeJourScript, centered (order matches LoadingScreen) ── */}
           <h1
-            className={`mt-14 ${vis(3)}`}
-            style={{
-              transitionDelay: "40ms",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-            }}
+            className={`mt-14 w-full max-w-[min(90vw,28rem)] mx-auto text-center ${vis(3)}`}
+            style={{ transitionDelay: "40ms" }}
           >
-            {/* Bride — nudged left */}
             <span
+              className="block"
               style={{
-                fontFamily: '"LeJourScript", cursive',
-                fontSize: "clamp(3.6rem, 12vw, 6rem)",
+                fontFamily: 'Cinzel',
+                fontSize: "clamp(3.0rem, 12vw, 4rem)",
                 color: "#1C1C1E",
-                lineHeight: 1.10,
-                letterSpacing: "0.02em",
-                display: "block",
-                alignSelf: "flex-start",
-                marginLeft: "clamp(0.5rem, 4vw, 2.5rem)",
+                lineHeight: 1.12,
+                letterSpacing: "0.04em",
+                textAlign: "center",
+                textShadow: "0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 22px rgba(28, 28, 30, 0.05)",
               }}
             >
-              {siteConfig.couple.groomNickname.trim()}
+              {siteConfig.couple.brideNickname.trim()}
             </span>
 
-            {/* "and" — red accent, same as LoadingScreen */}
             <span
+              className="block"
               style={{
-                fontFamily: '"LeJourScript", cursive',
-                fontSize: "clamp(1.1rem, 3vw, 1.8rem)",
+                fontFamily: 'Cinzel',
+                fontSize: "clamp(1.1rem, 3vw, 1.85rem)",
                 color: "#B83232",
-                lineHeight: 1,
-                letterSpacing: "0.02em",
-                display: "block",
-                alignSelf: "center",
-                marginTop: "clamp(0.4rem, 1.5vw, 0.8rem)",
-                marginBottom: "clamp(0.4rem, 1.5vw, 0.8rem)",
+                lineHeight: 1.15,
+                letterSpacing: "0.18em",
+                textAlign: "center",
+                marginTop: "clamp(0.4rem, 1.5vw, 0.85rem)",
+                marginBottom: "clamp(0.4rem, 1.5vw, 0.85rem)",
               }}
             >
               and
             </span>
 
-            {/* Groom — nudged right */}
             <span
+              className="block"
               style={{
-                fontFamily: '"LeJourScript", cursive',
-                fontSize: "clamp(3.6rem, 12vw, 6rem)",
+                fontFamily: 'Cinzel',
+                fontSize: "clamp(3.0rem, 12vw, 4rem)",
                 color: "#1C1C1E",
-                lineHeight: 1.10,
-                letterSpacing: "0.02em",
-                display: "block",
-                alignSelf: "flex-end",
-                marginRight: "clamp(0.5rem, 4vw, 2.5rem)",
+                lineHeight: 1.12,
+                letterSpacing: "0.04em",
+                textAlign: "center",
+                textShadow: "0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 22px rgba(28, 28, 30, 0.05)",
               }}
             >
-              {siteConfig.couple.brideNickname.trim()}
+              {siteConfig.couple.groomNickname.trim()}
             </span>
           </h1>
 

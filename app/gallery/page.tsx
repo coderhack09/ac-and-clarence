@@ -19,38 +19,54 @@ const cormorant = Cormorant_Garamond({
 // Generate on each request so newly added images in public/ appear without a rebuild
 export const dynamic = "force-dynamic"
 
-async function getAlbumImages() {
-  const dir = "Album"
-  const abs = path.join(process.cwd(), "public", dir)
+const IMAGE_EXT = /\.(jpe?g|png|webp|gif)$/i
+
+async function readBackgroundDir(
+  subdir: "desktop_background" | "mobile_background",
+  category: "desktop" | "mobile",
+) {
+  const abs = path.join(process.cwd(), "public", subdir)
   try {
     const entries = await fs.readdir(abs, { withFileTypes: true })
     const srcs = entries
-      .filter((e) => e.isFile())
-      .map((e) => ({ name: e.name, src: `/${dir}/${e.name}` }))
-      .filter(({ src }) => src.match(/\.(jpe?g|png|webp|gif)$/i))
-      .sort((a, b) => {
-        // Sort by the number inside parentheses, e.g. "couple (3).jpg"
-        const numA = parseInt(a.src.match(/\((\d+)\)/)?.[1] || "0", 10)
-        const numB = parseInt(b.src.match(/\((\d+)\)/)?.[1] || "0", 10)
-        return numA - numB
-      })
+      .filter((e) => e.isFile() && IMAGE_EXT.test(e.name))
+      .map((e) => ({ name: e.name, src: `/${subdir}/${e.name}` }))
 
     return await Promise.all(
       srcs.map(async ({ name, src }) => {
         try {
           const { width = 800, height = 600 } = await sharp(path.join(abs, name)).metadata()
           const orientation: "portrait" | "landscape" = height > width ? "portrait" : "landscape"
-          // Drive the masonry card aspect-ratio via category
-          const category = orientation === "portrait" ? ("mobile" as const) : ("desktop" as const)
           return { src, width, height, orientation, category }
         } catch {
-          return { src, width: 800, height: 600, orientation: "landscape" as const, category: "desktop" as const }
+          return {
+            src,
+            width: 800,
+            height: 600,
+            orientation: "landscape" as const,
+            category,
+          }
         }
       }),
     )
   } catch {
     return []
   }
+}
+
+async function getAlbumImages() {
+  const [desktop, mobile] = await Promise.all([
+    readBackgroundDir("desktop_background", "desktop"),
+    readBackgroundDir("mobile_background", "mobile"),
+  ])
+  const combined = [...desktop, ...mobile]
+  combined.sort((a, b) => {
+    const numA = parseInt(a.src.match(/\((\d+)\)/)?.[1] || "0", 10)
+    const numB = parseInt(b.src.match(/\((\d+)\)/)?.[1] || "0", 10)
+    if (numA !== numB) return numA - numB
+    return a.src.localeCompare(b.src)
+  })
+  return combined
 }
 
 export default async function GalleryPage() {
@@ -160,7 +176,14 @@ export default async function GalleryPage() {
                 className="px-2 py-1 rounded border"
                 style={{ backgroundColor: "var(--color-motif-cream)", borderColor: "var(--color-motif-silver)", color: "var(--color-motif-deep)" }}
               >
-                public/Album
+                public/desktop_background
+              </code>{" "}
+              or{" "}
+              <code
+                className="px-2 py-1 rounded border"
+                style={{ backgroundColor: "var(--color-motif-cream)", borderColor: "var(--color-motif-silver)", color: "var(--color-motif-deep)" }}
+              >
+                public/mobile_background
               </code>
               .
             </p>

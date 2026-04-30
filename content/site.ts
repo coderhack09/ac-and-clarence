@@ -1,10 +1,10 @@
 export const siteConfig = {
   couple: {
-    bride: "Ivy", //Noenyl Bryle M. Gonzaga
-    brideNickname: "Ivy", //Ltryl
-    groom: "Ken", //Ltryl B. Benitez
-    groomNickname: "Ken",
-    monogram:"/monogram/monogramn.png" ,//Ltryl
+    bride: "AC", //Noenyl Bryle M. Gonzaga
+    brideNickname: "AC", //Ltryl
+    groom: "Clarence", //Ltryl B. Benitez
+    groomNickname: "Clarence",
+    monogram:"/monogram/newmonogram.png" ,//Ltryl
     backgroundMusic:"/background_music/Wedding Memories.mp3"
   //https://www.canva.com/design/DAHGXenDxnQ/n5Iay96t8f0MXMhXI_GG0g/edit?ui=eyJBIjp7fX0&referrer=https%3A%2F%2Fwww.canva.com%2Fs%2Ftemplates%3Fquery%3Dsketch%2Bstyle%2Bwedding%2Binvitation
   },
@@ -20,56 +20,56 @@ export const siteConfig = {
     googleShare: "https://docs.google.com/spreadsheets/d/1cB168xXmAd01a-ZvkbguVw53UHXJzC4N6hl4_jFRSL8/edit?usp=sharing",//done
   },
   wedding: {
-    date: "July 18, 2026",
-    time: "2:00 PM",
-    venue: "St. Catherine of Alexandria Parish - The Shrine of Our Lady of Namacpacan",
+    date: "August 8, 2026",
+    time: "1:30 PM",
+    venue: "Resurrection of the Lord Parish Filipino-Chinese Church",
     tagline: "are getting married!",
     theme: "Our wedding palette is inspired by timeless elegance and warmth.Motif Colors: Champagne Gold, Soft Beige, Warm Soft Brown",
     motif: "#001F4B, #04396D, #015B97, #6497B2, #B2CDE0",
   },
   details: {
     rsvp: {
-      deadline: "June 30, 2026",
-      contact: "Ivy",
+      deadline: "July 31, 2026",
+      contact: "AC",
       phone: "to follow",
     },
   },
   giftRegistry: {
     QR_1:{
     id: "BDO",
-    src: "/QR/BDO.png",
+    src: "/QR/pleaseProvideQR.png",
     label: "BDO",
     accountNumber: "BDO: **** **** 2071",
     },
     QR_2:{
     id: "Gcash",
-    src: "/QR/Gcash.png",
+    src: "/QR/pleaseProvideQR.png",
     label: "Gcash",
     accountNumber: "Gcash: **** **** 2071",
     },
     QR_3:{
     id: "MariBank",
-    src: "/QR/MariBank.png",
+    src: "/QR/pleaseProvideQR.png",
     label: "MariBank",
     accountNumber: "MariBank: **** **** 2071",
     },
   },
   ceremony: {
-    location: "St. Catherine of Alexandria Parish - The Shrine of Our Lady of Namacpacan",
-    venue: "Namacpacan Road, Luna, 2518 La Union",
-    date: "July 18, 2026",
+    location: "Resurrection of the Lord Parish Filipino-Chinese Church",
+    venue: "3B Del Carmen Avenue, Iligan City, Lanao del Norte, Iligan City",
+    date: "August 8, 2026",
     day: "Saturday",
-    time: "2:00 PM",
-    entourageTime: "1:00 PM",
-    guestsTime: "1:30 PM",
-    image: "/Details/ceremony.png",
+    time: "1:30 PM",
+    entourageTime: "12:30 PM",
+    guestsTime: "1:00  PM",
+    image: "/Details/church.png",
   },
   reception: {
-    location: "Paraiso del Bacnotan Resort",
-    venue: "Pandan, Bacnotan, 2515 La Union",
-    date: "July 18, 2026",
+    location: "The Balcony Iligan",
+    venue: "Eslon Heights, Santa Filomena, Iligan City",
+    date: "August 8, 2026",
     time: "4:00 PM",
-    image: ["/Details/reception2a.png","/Details/receptiona.png"],
+    image: ["/Details/reception1.png","/Details/reception2.png","/Details/reception3.png"],
   },                          
   dressCode: {
       theme: "SEMI-FORMAL",
@@ -119,7 +119,7 @@ Now, as they prepare to say yes before God and the people they love most, Cather
   },
   snapShare: {
     googleDriveLink: "https://drive.google.com/drive/folders/18X-b3wekWsMs_9m25TuGHvo0F9luen9A?usp=sharing",
-    hashtag: ["#IvyKenparin"],
+    hashtag: ["#AC&ClarenceWedding","#AC&ClarenceWedding2026"],
     instructions: "Please scan this QR Code, create a folder with your name and upload the photos and videos you have taken during our wedding reception. We are delighted to see your snaps too!",
   },
 }

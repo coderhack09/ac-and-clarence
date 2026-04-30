@@ -1,20 +1,16 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
+import useEmblaCarousel from "embla-carousel-react"
 import Link from "next/link"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
 import { Cormorant_Garamond, Cinzel } from "next/font/google"
 import { Section } from "@/components/section"
-import { CloudinaryImage } from "@/components/ui/cloudinary-image"
-import { getCloudinaryUrl } from "@/lib/cloudinary"
+import Image from "next/image"
 // Removed circular gallery in favor of a responsive masonry layout
 
 // Palette lives in globals.css → @theme inline → --color-motif-*
 // Edit there once to update every component.
-
-// CSS filter approximation of --color-motif-deep (sage green). Tune if needed.
-const GALLERY_DECO_FILTER = ""
-  // "brightness(0) saturate(100%) invert(37%) sepia(20%) saturate(500%) hue-rotate(80deg) brightness(88%) contrast(92%)"
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -27,18 +23,22 @@ const cinzel = Cinzel({
 })
 
 const galleryItems = [
-  { image: "/Album/couple (1).jpg", text: " " },
-  { image: "/Album/couple (2).jpg", text: " " },
-  { image: "/Album/couple (3).jpg", text: " " },
-  { image: "/Album/couple (4).jpg", text: " " },
-  { image: "/Album/couple (5).jpg", text: " " },
-  { image: "/Album/couple (6).jpg", text: " " },
-  { image: "/Album/couple (7).jpg", text: " " },
-  { image: "/Album/couple (8).jpg", text: " " },
-  { image: "/Album/couple (9).jpg", text: " " },
-  { image: "/Album/couple (10).jpg", text: " " },
+  { image: "/mobile_background/couple (1).webp", text: " " },
+  { image: "/mobile_background/couple (2).webp", text: " " },
+  { image: "/mobile_background/couple (3).webp", text: " " },
+  { image: "/mobile_background/couple (4).webp", text: " " },
+  { image: "/mobile_background/couple (5).webp", text: " " },
+  { image: "/mobile_background/couple (6).webp", text: " " },
+  { image: "/mobile_background/couple (7).webp", text: " " },
+  { image: "/mobile_background/couple (8).webp", text: " " },
+  { image: "/mobile_background/couple (9).webp", text: " " },
+  { image: "/mobile_background/couple (10).webp", text: " " },
 
 ]
+
+/** Intrinsic dimensions for Next/Image (aspect ~3:4; CSS constrains display size) */
+const LIGHTBOX_IMG_WIDTH = 2048
+const LIGHTBOX_IMG_HEIGHT = 2731
 
 export function Gallery() {
   const [selectedImage, setSelectedImage] = useState<(typeof galleryItems)[0] | null>(null)
@@ -53,6 +53,13 @@ export function Gallery() {
   const [pinchStartScale, setPinchStartScale] = useState(1)
   const [lastTap, setLastTap] = useState(0)
   const [panStart, setPanStart] = useState<{ x: number; y: number; panX: number; panY: number } | null>(null)
+
+  const [emblaRef] = useEmblaCarousel({
+    loop: false,
+    align: "center",
+    dragFree: false,
+    slidesToScroll: 1,
+  })
 
   useEffect(() => {
     // Simulate loading for better UX
@@ -101,9 +108,10 @@ export function Gallery() {
   useEffect(() => {
     if (selectedImage) {
       const next = new window.Image()
-      next.src = getCloudinaryUrl(galleryItems[(currentIndex + 1) % galleryItems.length].image, { width: 1200 })
+      next.src = galleryItems[(currentIndex + 1) % galleryItems.length].image
       const prev = new window.Image()
-      prev.src = getCloudinaryUrl(galleryItems[(currentIndex - 1 + galleryItems.length) % galleryItems.length].image, { width: 1200 })
+      prev.src =
+        galleryItems[(currentIndex - 1 + galleryItems.length) % galleryItems.length].image
     }
   }, [selectedImage, currentIndex])
 
@@ -139,7 +147,7 @@ export function Gallery() {
       >
       {/* Corner floral decoration - aligned with Details section */}
       <div className="absolute inset-0 pointer-events-none z-[1]">
-        <CloudinaryImage
+        {/* <Image
           src="/decoration/corner-left-bottom.png"
           alt=""
           width={300}
@@ -148,7 +156,7 @@ export function Gallery() {
           style={{ transform: "scaleY(-1)", filter: GALLERY_DECO_FILTER }}
           priority={false}
         />
-        <CloudinaryImage
+        <Image
           src="/decoration/corner-left-bottom.png"
           alt=""
           width={300}
@@ -157,7 +165,7 @@ export function Gallery() {
           style={{ transform: "scaleX(-1) scaleY(-1)", filter: GALLERY_DECO_FILTER }}
           priority={false}
         />
-        <CloudinaryImage
+        <Image
           src="/decoration/corner-left-bottom.png"
           alt=""
           width={300}
@@ -166,7 +174,7 @@ export function Gallery() {
           style={{ filter: GALLERY_DECO_FILTER }}
           priority={false}
         />
-        <CloudinaryImage
+        <Image
           src="/decoration/corner-left-bottom.png"
           alt=""
           width={300}
@@ -174,7 +182,7 @@ export function Gallery() {
           className="absolute bottom-0 right-0 w-auto h-auto max-w-[120px] sm:max-w-[160px] md:max-w-[200px]"
           style={{ transform: "scaleX(-1)", filter: GALLERY_DECO_FILTER }}
           priority={false}
-        />
+        /> */}
       </div>
 
       {/* Header — wedding palette & copy */}
@@ -220,39 +228,49 @@ export function Gallery() {
               </div>
             ) : (
               <>
-                {/* Mobile: swipeable sliding gallery (scroll-snap carousel) */}
+                {/* Mobile: swipe carousel (Embla).
+                    gap-4 matches section px-4 so space between cards equals inset from screen edge */}
                 <div className="sm:hidden">
                   <div
-                    className="flex gap-3 overflow-x-auto px-1 pb-3 snap-x snap-mandatory scroll-px-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    ref={emblaRef}
+                    className="overflow-hidden pb-3 touch-pan-y"
                     aria-label="Gallery carousel"
+                    role="region"
                   >
-                    {galleryItems.map((item, index) => (
-                      <button
-                        key={item.image + index}
-                        type="button"
-                        className="group relative snap-center shrink-0 w-[82%] overflow-hidden rounded-lg bg-motif-cream/90 backdrop-blur-sm border border-motif-accent/40 transition-all duration-300 active:border-motif-accent/60"
-                        onClick={() => {
-                          setSelectedImage(item)
-                          setCurrentIndex(index)
-                        }}
-                        aria-label={`Open image ${index + 1}`}
-                      >
-                        {/* Subtle glow on active (mobile) */}
-                        <div className="absolute -inset-0.5 rounded-lg opacity-0 group-active:opacity-100 transition-opacity duration-300 blur-sm" style={{ background: 'linear-gradient(to bottom right, color-mix(in srgb, var(--color-motif-accent) 30%, transparent), color-mix(in srgb, var(--color-motif-deep) 15%, transparent))' }} />
+                    <div className="flex gap-4">
+                      {galleryItems.map((item, index) => (
+                        <div
+                          key={item.image + index}
+                          className="min-w-0 shrink-0 grow-0 basis-[82%]"
+                        >
+                          <button
+                            type="button"
+                            className="group relative w-full overflow-hidden rounded-lg bg-motif-cream/90 backdrop-blur-sm border border-motif-accent/40 transition-all duration-300 active:border-motif-accent/60"
+                            onClick={() => {
+                              setSelectedImage(item)
+                              setCurrentIndex(index)
+                            }}
+                            aria-label={`Open image ${index + 1}`}
+                          >
+                            {/* Subtle glow on active (mobile) */}
+                            <div className="absolute -inset-0.5 rounded-lg opacity-0 group-active:opacity-100 transition-opacity duration-300 blur-sm" style={{ background: 'linear-gradient(to bottom right, color-mix(in srgb, var(--color-motif-accent) 30%, transparent), color-mix(in srgb, var(--color-motif-deep) 15%, transparent))' }} />
 
-                        <div className="relative aspect-[3/4] overflow-hidden">
-                          <img
-                            src={getCloudinaryUrl(item.image, { width: 600, quality: "auto" })}
-                            alt={item.text || `Gallery image ${index + 1}`}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-cover transition-transform duration-500 group-active:scale-[1.02]"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-active:opacity-100 transition-opacity duration-300" />
+                            <div className="relative aspect-[3/4] overflow-hidden">
+                              <Image
+                                src={item.image}
+                                alt={item.text.trim() || `Gallery image ${index + 1}`}
+                                fill
+                                sizes="82vw"
+                                quality={90}
+                                className="object-cover transition-transform duration-500 group-active:scale-[1.02]"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-active:opacity-100 transition-opacity duration-300" />
+                            </div>
+
+                          </button>
                         </div>
-
-                      </button>
-                    ))}
+                      ))}
+                    </div>
                   </div>
 {/* 
                   <p className="mt-2 text-center text-xs font-[family-name:var(--font-crimson)] tracking-wide" style={{ color: 'var(--color-motif-medium)' }}>
@@ -260,8 +278,8 @@ export function Gallery() {
                   </p> */}
                 </div>
 
-                {/* Tablet/Desktop: existing grid */}
-                <div className="hidden sm:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5 lg:gap-6">
+                {/* Tablet/Desktop: uniform gap between all cards */}
+                <div className="hidden sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
                   {galleryItems.map((item, index) => (
                     <button
                       key={item.image + index}
@@ -277,12 +295,13 @@ export function Gallery() {
                       <div className="absolute -inset-0.5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm" style={{ background: 'linear-gradient(to bottom right, color-mix(in srgb, var(--color-motif-accent) 25%, transparent), color-mix(in srgb, var(--color-motif-deep) 12%, transparent))' }} />
 
                       <div className="relative aspect-[3/4] md:aspect-square overflow-hidden">
-                        <img
-                          src={getCloudinaryUrl(item.image, { width: 500, quality: "auto" })}
-                          alt={item.text || `Gallery image ${index + 1}`}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        <Image
+                          src={item.image}
+                          alt={item.text.trim() || `Gallery image ${index + 1}`}
+                          fill
+                          sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 18vw"
+                          quality={90}
+                          className="object-cover transition-transform duration-500 group-hover:scale-110"
                         />
                         {/* Gradient overlay on hover */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -297,7 +316,7 @@ export function Gallery() {
             {/* View more */}
             {!isLoading && (
               <div className="mt-10 sm:mt-12 flex justify-center">
-                {/* <Link
+                <Link
                   href="/gallery"
                   className={`${cinzel.className} inline-flex items-center justify-center rounded-sm px-8 py-3.5 text-[0.65rem] sm:text-xs uppercase tracking-[0.22em] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-motif-cream focus-visible:ring-motif-deep`}
                   style={{
@@ -320,7 +339,7 @@ export function Gallery() {
                   }}
                 >
                   View full gallery
-                </Link> */}
+                </Link>
               </div>
             )}
           </div>
@@ -444,17 +463,21 @@ export function Gallery() {
             {/* Image container */}
             <div className="relative w-full h-full flex items-center justify-center pt-16 sm:pt-20 pb-4 sm:pb-6 overflow-hidden">
               <div
-                className="relative inline-block max-w-full max-h-full"
+                className="relative inline-block max-w-full max-h-full will-change-transform"
+                style={{
+                  transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoomScale})`,
+                  transition: pinchStartDist ? "none" : "transform 200ms ease-out",
+                }}
                 onClick={(e) => e.stopPropagation()}
               >
-                <img
-                  src={getCloudinaryUrl(selectedImage.image || "/placeholder.svg", { width: 1200, quality: "auto" })}
-                  alt={selectedImage.text || "Gallery image"}
-                  style={{ 
-                    transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoomScale})`, 
-                    transition: pinchStartDist ? 'none' : 'transform 200ms ease-out' 
-                  }}
-                  className="max-w-full max-h-[75vh] sm:max-h-[85vh] object-contain rounded-lg shadow-2xl will-change-transform"
+                <Image
+                  src={selectedImage.image || "/placeholder.svg"}
+                  alt={selectedImage.text.trim() || "Gallery image"}
+                  width={LIGHTBOX_IMG_WIDTH}
+                  height={LIGHTBOX_IMG_HEIGHT}
+                  sizes="(max-width: 640px) 95vw, min(1152px, 92vw)"
+                  quality={92}
+                  className="max-h-[75vh] w-auto max-w-full sm:max-h-[85vh] object-contain rounded-lg shadow-2xl"
                 />
                 
                 {/* Zoom reset button */}
